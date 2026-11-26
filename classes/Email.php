@@ -23,11 +23,15 @@ class Email{
     public function enviarConfirmacion(){
         $mail = new PHPMailer();
         $mail->isSMTP();
-        $mail->Host = 'sandbox.smtp.mailtrap.io';
+        $mail->Host =  $_ENV['EMAIL_HOST'];
         $mail->SMTPAuth = true;
-        $mail->Port = 2525;
-        $mail->Username = '141ab9e6e9becd';
-        $mail->Password = 'b73f0b7687dabf';
+        $mail->Port = $_ENV['EMAIL_PORT'];
+        $mail->Username = $_ENV['EMAIL_USER'];
+        $mail->Password = $_ENV['EMAIL_PASS'];
+
+        $mail->setFrom('cuentas@appsalon.com');
+        $mail->addAddress('joe@example.net', 'Appsalon.com');
+        $mail->Subject = 'Reestablece tu password';
 
         $mail->setFrom('cuentas@appsalon.com');
         $mail->addAddress('joe@example.net', 'Appsalon.com');
