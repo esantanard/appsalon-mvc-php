@@ -62,7 +62,7 @@ composer install
 npm install
 
 # 2. Variables de entorno
-cp includes/.env.example includes/.env   # o crea el archivo manualmente
+#    Crea includes/.env con el contenido de la sección "Variables de entorno"
 
 # 3. Base de datos: crea la BD e importa el esquema de la sección "Modelo de datos"
 
@@ -103,6 +103,24 @@ El archivo `.env` se ubica en `includes/` y se carga con `Dotenv::createImmutabl
 | `EMAIL_PORT` | Puerto SMTP |
 | `EMAIL_USER` | Usuario SMTP |
 | `EMAIL_PASS` | Contraseña SMTP |
+| `EMAIL_SENDER` | Dirección remitente de los correos |
+
+Ejemplo de `includes/.env`:
+
+```dotenv
+APP_URL=http://localhost:8000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=
+DB_NAME=appsalon
+
+EMAIL_HOST=sandbox.smtp.mailtrap.io
+EMAIL_PORT=2525
+EMAIL_USER=tu_usuario
+EMAIL_PASS=tu_password
+EMAIL_SENDER=cuentas@appsalon.com
+```
 
 ## Rutas
 
@@ -188,8 +206,6 @@ servicios=1,3
 
 Este proyecto es material de aprendizaje, no está listo para producción:
 
-- `Email::enviarConfirmacion()` tiene **credenciales SMTP de Mailtrap escritas en el código**, mientras que `enviarInstrucciones()` sí usa `.env`.
-- Los emails se envían a `joe@example.net` de forma fija en lugar de al usuario registrado.
 - `ActiveRecord::where()` y `find()` interpolan valores directamente en el SQL (riesgo de inyección); solo los `INSERT`/`UPDATE` usan `escape_string`.
 - No hay tokens CSRF en los formularios.
 - Los tokens se generan con `uniqid()`, no expiran y no se invalidan al reutilizarse.
