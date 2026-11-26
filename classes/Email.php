@@ -29,12 +29,8 @@ class Email{
         $mail->Username = $_ENV['EMAIL_USER'];
         $mail->Password = $_ENV['EMAIL_PASS'];
 
-        $mail->setFrom('cuentas@appsalon.com');
-        $mail->addAddress('joe@example.net', 'Appsalon.com');
-        $mail->Subject = 'Reestablece tu password';
-
-        $mail->setFrom('cuentas@appsalon.com');
-        $mail->addAddress('joe@example.net', 'Appsalon.com');
+        $mail->setFrom($_ENV['EMAIL_SENDER'], 'Appsalon.com');
+        $mail->addAddress($this->email, $this->nombre);
         $mail->Subject = 'Confirma tu cuenta';
 
         $mail->isHTML(true);
@@ -61,8 +57,8 @@ class Email{
         $mail->Username = $_ENV['EMAIL_USER'];
         $mail->Password = $_ENV['EMAIL_PASS'];
 
-        $mail->setFrom('cuentas@appsalon.com');
-        $mail->addAddress('joe@example.net', 'Appsalon.com');
+        $mail->setFrom($_ENV['EMAIL_SENDER'], 'Appsalon.com');
+        $mail->addAddress($this->email, $this->nombre);
         $mail->Subject = 'Reestablece tu password';
 
         $mail->isHTML(true);
