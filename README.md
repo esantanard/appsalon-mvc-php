@@ -218,7 +218,3 @@ Este proyecto es material de aprendizaje, no está listo para producción:
 
 - Autor del proyecto: **Eduardo Santana** (`composer.json`).
 - Basado en el curso *Desarrollo Web Completo* de **Juan de la Torre** ([@codigoconjuan](https://github.com/codigoconjuan)).
-
-## Licencia
-
-Sin licencia definida. Añade una (por ejemplo MIT) si vas a publicar el repositorio.
